@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Australian Medicare Levy Calculator 2025. Estimate your Medicare Levy, Medicare Levy Surcharge (MLS), Lifetime Health Cover loading, and compare costs against private health insurance premiums.">
+    <meta name="keywords" content="Medicare Levy, Medicare Levy Surcharge, MLS, private health insurance, PHI, low-income exemption, shade-in, Lifetime Health Cover, LHC, Australian tax calculator, ATO">
+    <meta name="author" content="DarnOsint">
+    <title>Australian Medicare Levy Calculator 2025 | Free MLS & Surcharge Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Australian Medicare Levy Calculator</h1>
+            <p class="subtitle">2024–25 Financial Year | Medicare Levy, MLS & PHI Comparison</p>
+        </header>
+
+        <main>
+            <form id="calculator-form" autocomplete="off">
+                <div class="form-section">
+                    <h2>Your Details</h2>
+
+                    <div class="form-group">
+                        <label for="taxable-income">Taxable Income ($)</label>
+                        <input type="number" id="taxable-income" min="0" step="1" placeholder="e.g. 85000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="family-status">Family Status</label>
+                        <select id="family-status">
+                            <option value="single">Single</option>
+                            <option value="family">Family</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="dependents-group" style="display: none;">
+                        <label for="dependents">Number of Dependent Children</label>
+                        <input type="number" id="dependents" min="0" max="20" value="0">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Private Health Insurance</h2>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="has-phi">
+                            I have private health insurance (hospital cover)
+                        </label>
+                    </div>
+
+                    <div id="phi-details" style="display: none;">
+                        <div class="form-group">
+                            <label for="phi-tier">Tier of Hospital Cover</label>
+                            <select id="phi-tier">
+                                <option value="basic">Basic</option>
+                                <option value="bronze">Bronze</option>
+                                <option value="silver">Silver</option>
+                                <option value="gold">Gold</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phi-annual-cost">Annual PHI Premium ($)</label>
+                            <input type="number" id="phi-annual-cost" min="0" step="1" placeholder="e.g. 1800" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Lifetime Health Cover (LHC)</h2>
+
+                    <div class="form-group">
+                        <label for="age">Your Age</label>
+                        <input type="number" id="age" min="18" max="100" placeholder="e.g. 35">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="years-without-phi">Years Over 30 Without Hospital Cover</label>
+                        <input type="number" id="years-without-phi" min="0" max="50" value="0">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-calculate">Calculate</button>
+            </form>
+
+            <div id="results" class="results-section" style="display: none;">
+                <h2>Your Results</h2>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Medicare Levy</h3>
+                        <p class="result-amount" id="result-levy">$0.00</p>
+                        <p class="result-detail" id="result-levy-detail"></p>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Medicare Levy Surcharge</h3>
+                        <p class="result-amount" id="result-mls">$0.00</p>
+                        <p class="result-detail" id="result-mls-detail"></p>
+                    </div>
+
+                    <div class="result-card highlight">
+                        <h3>Total Medicare Costs</h3>
+                        <p class="result-amount" id="result-total">$0.00</p>
+                        <p class="result-detail" id="result-total-detail"></p>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>LHC Loading</h3>
+                        <p class="result-amount" id="result-lhc">0%</p>
+                        <p class="result-detail" id="result-lhc-detail"></p>
+                    </div>
+                </div>
+
+                <div id="comparison-section" class="comparison-section">
+                    <h2>PHI vs MLS Cost Comparison</h2>
+                    <div class="comparison-grid">
+                        <div class="comparison-card">
+                            <h3>Without PHI (Pay MLS)</h3>
+                            <p class="comparison-amount" id="compare-no-phi">$0.00</p>
+                            <p class="comparison-detail">Medicare Levy + MLS per year</p>
+                        </div>
+                        <div class="comparison-card">
+                            <h3>With PHI (Avoid MLS)</h3>
+                            <p class="comparison-amount" id="compare-with-phi">$0.00</p>
+                            <p class="comparison-detail">Medicare Levy + PHI premiums per year</p>
+                        </div>
+                        <div class="comparison-card verdict">
+                            <h3>Verdict</h3>
+                            <p class="comparison-amount" id="compare-verdict">—</p>
+                            <p class="comparison-detail" id="compare-verdict-detail"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="disclaimer">This calculator provides estimates only. For official tax advice, consult the <a href="https://www.ato.gov.au" target="_blank" rel="noopener">ATO</a> or a registered tax professional.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 DarnOsint &middot; <a href="https://github.com/DarnOsint/australia-medicare-levy-calculator" target="_blank" rel="noopener">GitHub</a> &middot; MIT License</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
